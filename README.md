@@ -13,8 +13,11 @@ avec un serveur HTTP statique. Aucune installation ni compilation nécessaire.
    ou appuyer sur **Entrée** depuis l’écran d’accueil.
 3. L’alarme et le message **WARNING** durent 5 secondes, avec un compte à rebours
    de cinéma en arrière-plan (de 5 à 1, mire et balayage circulaire).
-4. Les six étapes s’exécutent successivement (environ 22 secondes), chacune avec
+4. Les sept étapes s’exécutent successivement (environ 31 secondes), chacune avec
    une barre pleine largeur et une confirmation verte à 100 %.
+   La dernière, **Vérification du bon fonctionnement de la prod**, est affichée
+   en plus grand : sa barre se fige à 50 % et un overlay plein écran **Error PROD**
+   apparaît pendant 5 secondes. Il disparaît ensuite et la progression reprend.
 5. **LEGACY DOWN** s’accompagne de flammes et d’explosions pendant 10 secondes.
 6. La page blanche révèle : **Asteria est le nouveau Legacy ! Vive le Legacy**.
 

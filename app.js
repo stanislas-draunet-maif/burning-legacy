@@ -8,6 +8,7 @@
     { label: "Arrêt Apache", duration: 2800, detail: "503 — Service définitivement indisponible." },
     { label: "Arrêt VIP", duration: 3200, detail: "Plus personne au bout du fil." },
     { label: "Croisez les doigts", duration: 4000, detail: "Cette fois, c’est vraiment fini. Normalement." },
+    { label: "Vérification du bon fonctionnement de la prod", duration: 4000, detail: "Un dernier contrôle de la production…", productionCheck: true },
   ];
   const byId = (id) => document.getElementById(id);
   const screens = [...document.querySelectorAll(".screen")];
@@ -98,6 +99,7 @@
     stages.forEach((stage, index) => {
       const row = document.createElement("div");
       row.className = "step";
+      if (stage.productionCheck) row.classList.add("production-check");
       const top = document.createElement("div");
       top.className = "step-top";
       const label = document.createElement("span");
@@ -126,7 +128,7 @@
 
   function runStage(index) {
     if (index === stages.length) {
-      // Keep the six completed bars visible for a final beat.
+      // Keep the completed bars visible for a final beat.
       timer = setTimeout(startFinale, 700);
       return;
     }
@@ -136,15 +138,31 @@
     const fill = row.querySelector(".fill");
     const status = row.querySelector(".step-status");
     row.classList.add("active");
-    byId("step-counter").textContent = `0${index + 1} / 06`;
+    byId("step-counter").textContent = `0${index + 1} / 0${stages.length}`;
     byId("operation-status").textContent = stage.detail;
-    const started = Date.now();
+    let started = Date.now();
+    let errorShown = false;
     const update = () => {
       const elapsed = Math.min(1, (Date.now() - started) / stage.duration);
-      const progress = Math.floor((1 - Math.pow(1 - elapsed, 1.5)) * 100);
+      const shouldPause = stage.productionCheck && !errorShown && elapsed >= 0.5;
+      const progress = shouldPause ? 50 : Math.floor((stage.productionCheck ? elapsed : 1 - Math.pow(1 - elapsed, 1.5)) * 100);
       track.setAttribute("aria-valuenow", String(progress));
       fill.style.width = `${progress}%`;
       status.textContent = `${String(progress).padStart(2, "0")} %`;
+      if (shouldPause) {
+        errorShown = true;
+        row.classList.add("paused");
+        byId("production-error").hidden = false;
+        byId("operation-status").textContent = "Error PROD — vérification suspendue à 50 %.";
+        timer = setTimeout(() => {
+          byId("production-error").hidden = true;
+          row.classList.remove("paused");
+          byId("operation-status").textContent = "Fausse alerte. La vérification reprend…";
+          started = Date.now() - stage.duration / 2;
+          update();
+        }, 5000);
+        return;
+      }
       if (elapsed < 1) {
         timer = setTimeout(update, 50);
       } else {
@@ -321,7 +339,8 @@
     stopEffects();
     buildSteps();
     byId("shutdown-button").disabled = false;
-    byId("step-counter").textContent = "01 / 06";
+    byId("step-counter").textContent = `01 / 0${stages.length}`;
+    byId("production-error").hidden = true;
     byId("footer-status").innerHTML = "<i></i> LEGACY IS STILL ALIVE";
     report("");
     showScreen("launch");

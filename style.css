@@ -57,10 +57,10 @@ em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; color: va
 .label-right::after { left: -52px; }
 .caution { font-size: 13px; color: #818374; line-height: 1.6; margin: 14px 0 34px; }
 .caution > span { color: var(--orange); font-size: 15px; vertical-align: -1px; margin-right: 5px; }
-.launch-bottom { border-top: 1px solid var(--line); padding: 21px 0; display: flex; align-items: center; justify-content: space-between; gap: 20px; text-align: left; }
+.launch-bottom { border-top: 1px solid var(--line); padding: 21px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; text-align: left; }
 .section-number { color: var(--orange); font-size: 10px; white-space: nowrap; }
 .section-number > span { margin-left: 20px; font-size: 9px; color: #838677; letter-spacing: 1px; }
-.preview-steps { display: flex; gap: 27px; color: #9b9f8e; font-size: 10px; }
+.preview-steps { display: flex; flex-wrap: wrap; justify-content: center; gap: 27px; color: #9b9f8e; font-size: 10px; }
 .preview-steps > span:not(:last-child)::after { content: "→"; color: #555b48; margin-left: 27px; }
 .site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 20px 4%; border-top: 1px solid var(--line); font-size: 8px; letter-spacing: 1px; color: #75796a; }
 .footer-strike { text-decoration: line-through; color: #494e40; }
@@ -95,6 +95,12 @@ em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; color: va
 .step.complete .fill { background: var(--green); }
 .step.complete .step-status { color: var(--green); font-weight: bold; }
 .step.complete .step-top { color: #cad3bd; }
+.production-check .step-top > span:first-child { font-size: clamp(18px, 2.4vw, 30px); font-weight: 700; }
+.step.paused .fill { background: #ff403a; transition: none; }
+.step.paused .step-status { color: #ff403a; }
+.production-error { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background: #180806d9; text-align: center; }
+.production-error h2 { margin: 0; font-size: clamp(56px, 12vw, 180px); line-height: 1; letter-spacing: -2px; color: #ff403a; text-shadow: 0 0 60px #ff403a55; }
+.production-error p { font-family: "Courier New", monospace; font-size: clamp(10px, 1.4vw, 16px); letter-spacing: 2px; color: #eab6a7; margin-top: 25px; }
 .shutdown-footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 22px; font-size: 9px; color: var(--muted); }
 .shutdown-footer > span:first-child { color: var(--orange); }
 .finale-screen { position: relative; display: grid; place-items: center; min-height: 75svh; overflow: hidden; background: radial-gradient(ellipse at bottom, #752e0d 0, #24160e 35%, #111210 70%); }
