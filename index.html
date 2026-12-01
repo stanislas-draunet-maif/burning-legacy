@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111210" />
+    <title>Burning Legacy — La dernière extinction</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="masthead">
+        <a class="brand" href="./" aria-label="Burning Legacy, accueil">
+          <span class="brand-icon" aria-hidden="true">B<span>↗</span></span>
+          <span>BURNING<span class="brand-light"> / LEGACY</span></span>
+        </a>
+        <div class="header-right">
+          <span class="simulation"><i></i> SIMULATION · AUCUN SERVEUR MALTRAITÉ</span>
+          <button class="icon-button" id="sound-toggle" aria-pressed="true" aria-label="Désactiver le son">SON <span id="sound-state">ON</span></button>
+          <button class="icon-button fullscreen-button" id="fullscreen-toggle" aria-label="Passer en plein écran">⛶</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="screen launch-screen" id="launch-screen" aria-labelledby="launch-title">
+          <div class="eyebrow"><span class="tiny-cross">+</span> PROTOCOLE DE FIN DE SERVICE <span class="edition">ÉDITION DÉFINITIVE</span></div>
+          <h1 id="launch-title">Toute bonne chose<br />a une <em>fin.</em></h1>
+          <p class="intro">Des années de bons et loyaux services.<br />Un dernier clic pour entrer dans l’histoire.</p>
+          <div class="shutdown-console">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <span class="console-label label-left">SYSTÈME LEGACY<br /><b>EN ATTENTE D’EXTINCTION</b></span>
+            <button id="shutdown-button" class="shutdown-button">
+              <span class="power-symbol" aria-hidden="true">⏻</span>
+              <span>SHUTDOWN LEGACY</span>
+              <small>LE GRAND MOMENT</small>
+            </button>
+            <span class="console-label label-right">POINT DE NON-RETOUR<br /><b>ENFIN, ON ESPÈRE.</b></span>
+          </div>
+          <p class="caution"><span aria-hidden="true">△</span> Déclenche une alarme sonore et des effets lumineux. Préparez les applaudissements.</p>
+          <div class="launch-bottom">
+            <span class="section-number">01 — 06 <span>LA DERNIÈRE SÉQUENCE</span></span>
+            <div class="preview-steps" aria-label="Séquence d’arrêt">
+              <span>Tomcat 1</span><span>Tomcat 2</span><span>Oracle</span><span>Apache</span><span>VIP</span><span>🤞</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen warning-screen" id="warning-screen" aria-labelledby="warning-title" hidden>
+          <div class="warning-frame">
+            <span class="eyebrow">PROCÉDURE D’EXTINCTION ENGAGÉE</span>
+            <div class="warning-sign" aria-hidden="true">!</div>
+            <h2 id="warning-title">WARNING</h2>
+            <p>Dernière chance de dire au revoir.</p>
+            <div class="countdown">EXTINCTION DANS <span id="countdown">05</span> S</div>
+          </div>
+        </section>
+
+        <section class="screen shutdown-screen" id="shutdown-screen" aria-labelledby="shutdown-title" hidden>
+          <div class="eyebrow"><span class="status-dot"></span> EXTINCTION EN COURS <span id="step-counter">01 / 06</span></div>
+          <div class="shutdown-heading">
+            <h2 id="shutdown-title">On coupe <em>tout.</em></h2>
+            <p>Une dernière danse pour les serveurs.<br />Veuillez ne pas débrancher la soirée.</p>
+          </div>
+          <div class="steps" id="steps"></div>
+          <div class="shutdown-footer"><span id="operation-status" role="status">Initialisation de la séquence…</span><span>NE PAS RÉANIMER.</span></div>
+        </section>
+
+        <section class="screen finale-screen" id="finale-screen" aria-labelledby="finale-title" hidden>
+          <canvas id="fireworks" aria-hidden="true"></canvas>
+          <div class="finale-content">
+            <div class="eyebrow">MISSION ACCOMPLIE. C’ÉTAIT UN HONNEUR.</div>
+            <h2 id="finale-title">LEGACY<br /><em>DOWN</em><span class="finale-period">.</span></h2>
+            <p>On ne fait pas d’omelette sans cramer quelques serveurs.</p>
+            <span class="finale-stamp">06 / 06 SYSTÈMES ARRÊTÉS <span>✓</span></span>
+          </div>
+        </section>
+
+        <section class="screen epilogue-screen" id="epilogue-screen" aria-labelledby="epilogue-title" hidden>
+          <span class="eyebrow">LA FIN N’EST QU’UN DÉBUT.</span>
+          <h2 id="epilogue-title">Asteria est<br />le nouveau <em>Legacy !</em></h2>
+          <p>Vive le Legacy</p>
+          <span class="epilogue-star" aria-hidden="true">✳</span>
+          <button class="replay-button" id="replay-button">↻ &nbsp; On la refait ?</button>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>BUILT TO LAST. <span class="footer-strike">FOREVER.</span></span>
+        <span id="footer-status"><i></i> LEGACY IS STILL ALIVE</span>
+        <span>FIN DE SERVICE / DÉBUT DE SOIRÉE <span class="tiny-cross">+</span></span>
+      </footer>
+      <p class="utility-status" id="utility-status" role="status"></p>
+    </div>
+  </body>
+</html>
