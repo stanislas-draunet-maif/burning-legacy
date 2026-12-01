@@ -11,7 +11,8 @@ avec un serveur HTTP statique. Aucune installation ni compilation nécessaire.
 1. Activer le plein écran avec le bouton en haut à droite (si le navigateur le permet).
 2. Régler le volume de l’ordinateur, puis cliquer sur **SHUTDOWN LEGACY**
    ou appuyer sur **Entrée** depuis l’écran d’accueil.
-3. L’alarme et le message **WARNING** durent 5 secondes.
+3. L’alarme et le message **WARNING** durent 5 secondes, avec un compte à rebours
+   de cinéma en arrière-plan (de 5 à 1, mire et balayage circulaire).
 4. Les six étapes s’exécutent successivement (environ 22 secondes), chacune avec
    une barre pleine largeur et une confirmation verte à 100 %.
 5. **LEGACY DOWN** s’accompagne de flammes et d’explosions pendant 10 secondes.
@@ -21,4 +22,4 @@ Le bouton **SON** coupe ou réactive l’audio synthétisé par le navigateur.
 Le bouton **On la refait ?** remet la séquence à zéro.
 
 Attention : alarme sonore et effets lumineux. La préférence système de réduction
-des animations désactive le clignotement et les particules, sans changer les durées.
+des animations désactive le clignotement, le balayage et les particules, sans changer les durées.

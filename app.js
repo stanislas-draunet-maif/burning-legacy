@@ -267,6 +267,8 @@
     const update = () => {
       const remaining = Math.max(0, 5000 - (Date.now() - started));
       byId("countdown").textContent = String(Math.ceil(remaining / 1000)).padStart(2, "0");
+      byId("film-countdown-number").textContent = String(Math.ceil(remaining / 1000));
+      byId("film-countdown").style.setProperty("--sweep", `${((5000 - remaining) % 1000) * 0.36}deg`);
       if (remaining > 0) timer = setTimeout(update, 50);
       else startShutdown();
     };
