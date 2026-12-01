@@ -19,7 +19,7 @@ avec un serveur HTTP statique. Aucune installation ni compilation nécessaire.
    en plus grand : sa barre se fige à 50 % et un overlay plein écran **Error PROD**
    apparaît pendant 5 secondes. Il disparaît ensuite et la progression reprend.
 5. **LEGACY DOWN** s’accompagne de flammes et d’explosions pendant 10 secondes.
-6. La page blanche révèle : **Asteria est le nouveau Legacy ! Vive le Legacy**.
+6. La page blanche révèle : **Le Legacy est Mort ! Vive Asteria le nouveau Legacy !**.
 
 Le bouton **SON** coupe ou réactive l’audio synthétisé par le navigateur.
 Le bouton **On la refait ?** remet la séquence à zéro.

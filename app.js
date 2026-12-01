@@ -227,9 +227,9 @@
       while (flameBudget >= 1) {
         particles.push({
           x: Math.random() * width, y: height + 20,
-          vx: (Math.random() - 0.5) * 80, vy: -80 - Math.random() * 190,
-          life: 0.6 + Math.random() * 1.3, maxLife: 1.9,
-          size: 12 + Math.random() * 40, hue: 10 + Math.random() * 40, flame: true,
+          vx: (Math.random() - 0.5) * 80, vy: -height * (0.35 + Math.random() * 0.4),
+          life: 1 + Math.random() * 1.4, maxLife: 2.4,
+          size: 36 + Math.random() * 120, hue: 10 + Math.random() * 40, flame: true,
         });
         flameBudget--;
       }
