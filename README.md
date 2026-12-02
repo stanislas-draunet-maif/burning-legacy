@@ -47,12 +47,12 @@ construit l'image pour les pull requests sans la publier. Sur `main`, les tags
 `v*` et les exécutions manuelles, il la publie dans GHCR sous
 `ghcr.io/<propriétaire>/<dépôt>`, avec notamment un tag `sha-<7 caractères>`.
 
-Après une publication réussie depuis `main`, le workflow
-[Deploy to GLAUDE](.github/workflows/deploy-aca.yml) déploie automatiquement
-l'image du commit en recette, dans l'application `burning-legacy-re7`.
-Il peut aussi être lancé manuellement avec un tag d'image existant (`latest`
-par défaut) et une cible : `recette` ou `production`. En production, l'application
-Azure s'appelle `burning-legacy`.
+Le workflow [Deploy to GLAUDE](.github/workflows/deploy-aca.yml) se lance
+manuellement avec un tag d'image existant (`latest` par défaut) et une cible :
+`recette` ou `production`. Pour `latest`, il recherche le tag `sha-<7 caractères>`
+de la même version dans GHCR et déploie ce tag à la place. Le déploiement échoue
+si aucun tag correspondant n'existe. En recette, l'application Azure s'appelle
+`burning-legacy-re7` et, en production, `burning-legacy`.
 
 Le groupe de ressources `rg-glaude-xp-maifinno` et l'environnement Container
 Apps `aca-glaude-xp-maifinno` doivent déjà exister. Configurer les environnements

@@ -12,7 +12,7 @@ on:
           - production
         default: recette
       image_tag:
-        description: Tag de l'image GHCR à déployer
+        description: Tag de l'image GHCR à déployer (latest résolu en tag sha)
         required: true
         default: latest
         type: string
@@ -41,6 +41,8 @@ jobs:
           TARGET: ${{ inputs.target }}
           INPUT_IMAGE_TAG: ${{ inputs.image_tag }}
           IMAGE_REPOSITORY: ${{ github.repository }}
+          REPOSITORY_OWNER_TYPE: ${{ github.event.repository.owner.type }}
+          GH_TOKEN: ${{ secrets.GHCR_TOKEN }}
         run: |
           set -euo pipefail
 
@@ -56,6 +58,21 @@ jobs:
           if [[ ! "$image_tag" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$ ]]; then
             echo "Tag d'image invalide: $image_tag" >&2
             exit 1
+          fi
+
+          if [[ "$image_tag" == "latest" ]]; then
+            case "$REPOSITORY_OWNER_TYPE" in
+              Organization) owner_path="orgs" ;;
+              User) owner_path="users" ;;
+              *) echo "Type de propriétaire inconnu: $REPOSITORY_OWNER_TYPE" >&2; exit 1 ;;
+            esac
+
+            repository="${IMAGE_REPOSITORY,,}"
+            image_tag="$(gh api --paginate --slurp \
+              "/${owner_path}/${repository%%/*}/packages/container/${repository#*/}/versions?per_page=100" \
+              | jq -er '[.[][] | select(.metadata.container.tags | index("latest")) |
+                .metadata.container.tags[] | select(test("^sha-[0-9a-f]{7}$"))] |
+                first // error("Aucun tag sha associé à latest dans GHCR")')"
           fi
 
           echo "container_app_name=$container_app_name" >> "$GITHUB_OUTPUT"
