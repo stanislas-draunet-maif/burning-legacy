@@ -65,7 +65,9 @@ ou dans chacun de ces environnements :
   chaque environnement.
 - `GHCR_USERNAME` et `GHCR_TOKEN` : identifiant GitHub et jeton autorisé à lire
   le package GHCR, notamment un jeton classique avec `read:packages` pour une
-  image privée.
+  image privée. Ces secrets doivent être disponibles pour chaque environnement
+  cible, y compris `production` ; un secret d'environnement prend priorité sur
+  un secret de dépôt portant le même nom.
 
 L'accès externe dépend aussi de la configuration réseau de l'environnement
 Container Apps. Aucune base de données ni variable applicative n'est nécessaire.

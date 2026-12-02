@@ -42,6 +42,7 @@ jobs:
           INPUT_IMAGE_TAG: ${{ inputs.image_tag }}
           IMAGE_REPOSITORY: ${{ github.repository }}
           REPOSITORY_OWNER_TYPE: ${{ github.event.repository.owner.type }}
+          GHCR_USERNAME: ${{ secrets.GHCR_USERNAME }}
           GH_TOKEN: ${{ secrets.GHCR_TOKEN }}
         run: |
           set -euo pipefail
@@ -57,6 +58,15 @@ jobs:
 
           if [[ ! "$image_tag" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,127}$ ]]; then
             echo "Tag d'image invalide: $image_tag" >&2
+            exit 1
+          fi
+
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Le secret GHCR_TOKEN est absent ou vide pour l'environnement $target."
+            exit 1
+          fi
+          if [[ -z "$GHCR_USERNAME" ]]; then
+            echo "::error::Le secret GHCR_USERNAME est absent ou vide pour l'environnement $target."
             exit 1
           fi
 
