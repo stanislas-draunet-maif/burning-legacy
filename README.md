@@ -5,7 +5,7 @@ sans dépendance, sans collecte de données et sans connexion à une infrastruct
 
 ## Démonstration
 
-[Voir la vidéo de la séquence complète](./docs/extinction-legacy.webm).
+![Démonstration de la séquence Burning Legacy](./docs/extinction-legacy.gif)
 
 ## Lancement
 
