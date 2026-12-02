@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: read
+  packages: read
   id-token: write
 
 env:
@@ -41,9 +42,7 @@ jobs:
           TARGET: ${{ inputs.target }}
           INPUT_IMAGE_TAG: ${{ inputs.image_tag }}
           IMAGE_REPOSITORY: ${{ github.repository }}
-          REPOSITORY_OWNER_TYPE: ${{ github.event.repository.owner.type }}
-          GHCR_USERNAME: ${{ secrets.GHCR_USERNAME }}
-          GH_TOKEN: ${{ secrets.GHCR_TOKEN }}
+          COMMIT_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
 
@@ -61,28 +60,12 @@ jobs:
             exit 1
           fi
 
-          if [[ -z "$GH_TOKEN" ]]; then
-            echo "::error::Le secret GHCR_TOKEN est absent ou vide pour l'environnement $target."
-            exit 1
-          fi
-          if [[ -z "$GHCR_USERNAME" ]]; then
-            echo "::error::Le secret GHCR_USERNAME est absent ou vide pour l'environnement $target."
-            exit 1
-          fi
-
           if [[ "$image_tag" == "latest" ]]; then
-            case "$REPOSITORY_OWNER_TYPE" in
-              Organization) owner_path="orgs" ;;
-              User) owner_path="users" ;;
-              *) echo "Type de propriétaire inconnu: $REPOSITORY_OWNER_TYPE" >&2; exit 1 ;;
-            esac
-
-            repository="${IMAGE_REPOSITORY,,}"
-            image_tag="$(gh api --paginate --slurp \
-              "/${owner_path}/${repository%%/*}/packages/container/${repository#*/}/versions?per_page=100" \
-              | jq -er '[.[][] | select(.metadata.container.tags | index("latest")) |
-                .metadata.container.tags[] | select(test("^sha-[0-9a-f]{7}$"))] |
-                first // error("Aucun tag sha associé à latest dans GHCR")')"
+            if [[ ! "$COMMIT_SHA" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "SHA de commit invalide: $COMMIT_SHA" >&2
+              exit 1
+            fi
+            image_tag="sha-${COMMIT_SHA:0:7}"
           fi
 
           echo "container_app_name=$container_app_name" >> "$GITHUB_OUTPUT"
@@ -100,8 +83,6 @@ jobs:
         with:
           imageToDeploy: ${{ steps.settings.outputs.image_to_deploy }}
           registryUrl: ${{ env.REGISTRY_URL }}
-          registryUsername: ${{ secrets.GHCR_USERNAME }}
-          registryPassword: ${{ secrets.GHCR_TOKEN }}
           containerAppName: ${{ steps.settings.outputs.container_app_name }}
           resourceGroup: ${{ env.ACA_RESOURCE_GROUP }}
           containerAppEnvironment: ${{ env.ACA_CONTAINERAPPS_ENV }}

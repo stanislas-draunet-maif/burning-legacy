@@ -49,10 +49,12 @@ construit l'image pour les pull requests sans la publier. Sur `main`, les tags
 
 Le workflow [Deploy to GLAUDE](.github/workflows/deploy-aca.yml) se lance
 manuellement avec un tag d'image existant (`latest` par défaut) et une cible :
-`recette` ou `production`. Pour `latest`, il recherche le tag `sha-<7 caractères>`
-de la même version dans GHCR et déploie ce tag à la place. Le déploiement échoue
-si aucun tag correspondant n'existe. En recette, l'application Azure s'appelle
-`burning-legacy-re7` et, en production, `burning-legacy`.
+`recette` ou `production`. Pour `latest`, il déploie le tag `sha-<7 caractères>`
+du commit de la branche sélectionnée lors du lancement, comme dans le workflow
+de référence. Attendre la publication de cette image avant de lancer le
+déploiement : ce tag peut différer du tag `latest` dans GHCR. En recette,
+l'application Azure s'appelle `burning-legacy-re7` et, en production,
+`burning-legacy`.
 
 Le groupe de ressources `rg-glaude-xp-maifinno` et l'environnement Container
 Apps `aca-glaude-xp-maifinno` doivent déjà exister. Configurer les environnements
@@ -63,11 +65,10 @@ ou dans chacun de ces environnements :
   et `GLAUDE_CLUSTER_UAI_LOGIN_SUBSCRIPTION_ID` : identité Azure autorisée à
   créer ou mettre à jour l'application, avec une fédération OIDC GitHub pour
   chaque environnement.
-- `GHCR_USERNAME` et `GHCR_TOKEN` : identifiant GitHub et jeton autorisé à lire
-  le package GHCR, notamment un jeton classique avec `read:packages` pour une
-  image privée. Ces secrets doivent être disponibles pour chaque environnement
-  cible, y compris `production` ; un secret d'environnement prend priorité sur
-  un secret de dépôt portant le même nom.
+
+L'image GHCR doit rester publique : Azure la récupère anonymement, sans secrets
+GHCR. Une image privée nécessite des identifiants de registre durables dans
+Container Apps.
 
 L'accès externe dépend aussi de la configuration réseau de l'environnement
 Container Apps. Aucune base de données ni variable applicative n'est nécessaire.
