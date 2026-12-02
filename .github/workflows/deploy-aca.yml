@@ -1,11 +1,6 @@
 name: Deploy to GLAUDE
 
 on:
-  workflow_run:
-    workflows:
-      - Build and Publish Docker Image
-    types:
-      - completed
   workflow_dispatch:
     inputs:
       target:
@@ -35,35 +30,22 @@ env:
 jobs:
   deploy:
     name: Deploy Container App
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.head_branch == 'main' &&
-       github.event.workflow_run.head_repository.full_name == github.repository &&
-       (github.event.workflow_run.event == 'push' || github.event.workflow_run.event == 'workflow_dispatch'))
     runs-on: ubuntu-latest
-    environment: ${{ github.event_name == 'workflow_dispatch' && inputs.target || 'recette' }}
+    environment: ${{ inputs.target }}
 
     steps:
       - name: Resolve deployment settings
         id: settings
         shell: bash
         env:
-          EVENT_NAME: ${{ github.event_name }}
           TARGET: ${{ inputs.target }}
           INPUT_IMAGE_TAG: ${{ inputs.image_tag }}
-          BUILD_SHA: ${{ github.event.workflow_run.head_sha }}
           IMAGE_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
 
-          if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-            target="$TARGET"
-            image_tag="$INPUT_IMAGE_TAG"
-          else
-            target="recette"
-            image_tag="sha-${BUILD_SHA:0:7}"
-          fi
+          target="$TARGET"
+          image_tag="$INPUT_IMAGE_TAG"
 
           case "$target" in
             recette) container_app_name="${APP_NAME}-re7" ;;

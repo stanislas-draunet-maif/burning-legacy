@@ -3,6 +3,10 @@
 Animation de soirée pour célébrer la fin du Legacy. Application front autonome,
 sans dépendance, sans collecte de données et sans connexion à une infrastructure réelle.
 
+## Démonstration
+
+[Voir la vidéo de la séquence complète](./docs/extinction-legacy.webm).
+
 ## Lancement
 
 Ouvrir [index.html](./index.html) dans un navigateur moderne, ou servir ce dossier
